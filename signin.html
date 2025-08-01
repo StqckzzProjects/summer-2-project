@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - STQCKZZ Designzz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<section>
+  <header>
+    <div class="circle"></div>
+    <div class="circles"></div>
+    <a href="#" class="logo">STQCKZZ <span>Designzz</span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact1.html">Contact</a>
+      <a href="/store.html">Shop</a>
+      <a href="/shoptutorial.html">Shop Tutorial</a>
+      <a href="/comingsoon.html">Coming Soon</a>
+      <a href="/signup.html">Signup</a>
+    </nav>
+  </header>
+
+  <div class="sign-in">
+    <form id="login-form" onsubmit="loginUser(event)">
+      <h2>Sign In</h2>
+      <input type="text" id="login-username-email" placeholder="Username or Email" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <label>
+        <input type="checkbox" onclick="togglePasswordVisibility('login-password')" /> Show Password
+      </label>
+      <button type="submit">Sign In</button>
+      <p id="login-message"></p>
+      <p>Don't have an account? <a href="signup.html">Click here to sign up!</a></p>
+    </form>
+
+    <div class="social-login">
+      <button class="google-btn" onclick="loginWithGoogle()">Sign in with Google</button>
+      <button class="apple-btn" onclick="loginWithApple()">Sign in with Apple</button>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button onclick="deleteProfile()">🗑️ Delete My Profile</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function togglePasswordVisibility(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+  }
+
+  function loginUser(event) {
+    event.preventDefault();
+    const emailOrUsername = document.getElementById("login-username-email").value.trim();
+    const password = document.getElementById("login-password").value.trim();
+
+    const accounts = JSON.parse(localStorage.getItem("userAccounts")) || [];
+
+    const match = accounts.find(acc =>
+      (acc.username === emailOrUsername || acc.email === emailOrUsername) &&
+      acc.password === password
+    );
+
+    if (!match) {
+      document.getElementById("login-message").innerText = "❌ Account not found or incorrect password.";
+      return;
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(match));
+    alert("✅ Signed in as: " + match.username);
+    window.location.href = "profile.html";
+  }
+
+  function loginWithGoogle() {
+    alert("🔵 Redirecting to Google login...");
+  }
+
+  function loginWithApple() {
+    alert("🍏 Redirecting to Apple login...");
+  }
+
+  function deleteProfile() {
+    const usernameOrEmail = prompt("Enter your username or email to delete your account:");
+    if (!usernameOrEmail) return;
+
+    let accounts = JSON.parse(localStorage.getItem("userAccounts")) || [];
+    const updatedAccounts = accounts.filter(acc =>
+      acc.username !== usernameOrEmail && acc.email !== usernameOrEmail
+    );
+
+    if (updatedAccounts.length === accounts.length) {
+      alert("❌ Account not found.");
+      return;
+    }
+
+    localStorage.setItem("userAccounts", JSON.stringify(updatedAccounts));
+    localStorage.removeItem("currentUser");
+    alert("🗑️ Your account has been deleted.");
+  }
+
+  // Profile link logic
+  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  const nav = document.querySelector('nav');
+  const signupLink = nav ? nav.querySelector('a[href="signup.html"]') : null;
+
+  if (currentUser) {
+    if (signupLink) {
+      signupLink.textContent = "Profile";
+      signupLink.href = "profile.html";
+    }
+  } else {
+    if (signupLink) {
+      signupLink.textContent = "Signup";
+      signupLink.href = "signup.html";
+    }
+  }
+</script>
+
+</body>
+</html>

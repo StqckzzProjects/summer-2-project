@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section>
+    <header>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact1.html">Contact</a>
+        <a href="/store.html">Shop</a>
+        <a href="/shoptutorial.html">Shop Tutorial</a>
+        <a href="/comingsoon.html">Coming Soon</a>
+        <a href="/signup.html">Signup</a>
+      </nav>
+    </header>
+    <div class="sign-up">
+      <form id="signup-form" onsubmit="signUpUser(event)">
+        <h2>Sign Up</h2>
+        <input type="text" id="signup-username" placeholder="Username" required />
+        <input type="email" id="signup-email" placeholder="Email" required />
+        <input type="password" id="signup-password" placeholder="Password" required />
+        <label>
+          <input type="checkbox" onclick="togglePasswordVisibility('signup-password')" /> Show Password
+        </label>
+        <button type="submit">Sign Up</button>
+        <p>Already have an account? <a href="signin.html">Click here to sign in!</a></p>
+        <p id="signup-message"></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    function togglePasswordVisibility(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function signUpUser(event) {
+      event.preventDefault();
+      const username = document.getElementById("signup-username").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("signup-password").value;
+
+      let users = JSON.parse(localStorage.getItem("userAccounts")) || [];
+
+      const exists = users.some(user => user.username === username || user.email === email);
+      if (exists) {
+        document.getElementById("signup-message").innerText = "❌ Username or email already exists.";
+        return;
+      }
+
+      const newUser = { username, email, password };
+      users.push(newUser);
+      localStorage.setItem("userAccounts", JSON.stringify(users));
+      localStorage.setItem("currentUser", JSON.stringify(newUser));
+
+      alert("✅ Account created successfully!");
+      window.location.href = "profile.html";
+    }
+  </script>
+  <script>
+    // Check if user is logged in
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  
+    // Find your nav container where Signup/Profile links are shown
+    // Adjust selectors if needed based on your HTML structure
+    const nav = document.querySelector('nav');
+    const signupLink = nav ? nav.querySelector('a[href="signup.html"]') : null;
+  
+    if (currentUser) {
+      // User is logged in, replace Signup with Profile link
+      if (signupLink) {
+        signupLink.textContent = "Profile";
+        signupLink.href = "profile.html";
+      }
+    } else {
+      // Not logged in, make sure Signup shows correctly
+      if (signupLink) {
+        signupLink.textContent = "Signup";
+        signupLink.href = "signup.html";
+      }
+    }
+  </script>
+  
+</body>
+</html>

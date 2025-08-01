@@ -1,0 +1,361 @@
+/* Import a cool graffiti/urban font */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Bangers', cursive;
+  color: #ffffff;
+  background: linear-gradient(270deg, #ff5f6d, #ffc371, #00c6ff, #0072ff);
+  background-size: 600% 600%;
+  animation: gradientBackground 15s ease infinite;
+  min-height: 100vh;
+}
+
+@keyframes gradientBackground {
+  0% {background-position: 0% 50%;} 
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+  transition: all 0.3s;
+}
+
+nav a:hover {
+  color: #00ffe0;
+  text-shadow: 0 0 10px #00ffe0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  box-shadow: 0 0 20px #00ffe0;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #00ffe0;
+}
+
+p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.slideshow-container {
+  max-width: 800px;
+  margin: 40px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 0 20px #00ffe0;
+}
+
+.slideshow-container img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #000;
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h1,
+.navbar ul {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.navbar ul li {
+  margin: 0 10px;
+}
+
+.navbar ul li a {
+  color: #fff;
+  text-decoration: none;
+}
+
+header, main, footer {
+  text-align: center;
+  margin: 20px;
+}
+
+main h2 {
+  color: #007bff;
+}
+
+form {
+  display: inline-block;
+  text-align: left;
+}
+
+label,
+input,
+button {
+  display: block;
+  margin: 10px 0;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+footer {
+  margin-top: 20px;
+  font-size: 0.8em;
+  color: #777;
+}
+
+/* Product grid */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-item {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.product-item img {
+  max-width: 100%;
+  height: auto;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 15px;
+}
+
+.product-item h3 {
+  color: #007bff;
+  font-size: 1.2em;
+}
+
+.product-item p {
+  font-size: 1.1em;
+  color: #333;
+}
+
+.product-item button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.product-item button:hover {
+  background-color: #0056b3;
+}
+
+/* Auth status */
+.auth-status {
+  text-align: right;
+  margin-right: 20px;
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* Size buttons */
+.size-buttons,
+.color-buttons {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.size-buttons button,
+.color-buttons button {
+  padding: 6px 10px;
+  font-size: 0.9em;
+  cursor: pointer;
+  border: 2px solid #007bff;
+  background-color: transparent;
+  color: #007bff;
+  border-radius: 12px;
+  transition: background-color 0.3s, color 0.3s;
+  min-width: 40px;
+  text-align: center;
+}
+
+.size-buttons button:hover,
+.color-buttons button:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.selected {
+  background-color: #007bff !important;
+  color: white;
+}
+
+/* Cart container */
+#cart-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #111;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  max-height: 400px;
+  overflow-y: auto;
+  width: 280px;
+  color: white;
+}
+
+#cart-container h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.cart-item {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Total section */
+.total-section {
+  margin-top: 15px;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.total-section p {
+  margin: 4px 0;
+}
+
+/* Dropdown wrapper */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+video.video {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #00ffe0;
+}
+
+/* Style for Sign-Up and Sign-In Forms */
+.sign-up, .sign-in {
+  display: flex;
+  justify-content: center; /* Horizontally centers the form */
+  align-items: center; /* Vertically centers the form */
+  height: 100vh; /* Full viewport height */
+  background: linear-gradient(to right, #000000, #0d00ff); /* Optional background gradient */
+}
+
+.sign-up form, .sign-in form {
+  background-color: #ffffff; /* White background for contrast */
+  padding: 40px; /* Adds space inside the form */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
+  width: 400px; /* Fixed width for consistency */
+  text-align: center; /* Centers form content */
+}
+
+.sign-up form h2, .sign-in form h2 {
+  font-size: 2rem; /* Larger heading */
+  margin-bottom: 20px; /* Space below heading */
+  color: #0d00ff; /* Matches your site's theme */
+}
+
+.sign-up form input, .sign-in form input {
+  width: 100%; /* Full width input fields */
+  padding: 10px; /* Space inside the input */
+  margin: 10px 0; /* Space between inputs */
+  border: 1px solid #ddd; /* Light border */
+  border-radius: 5px; /* Rounded input corners */
+  font-size: 1rem; /* Make text readable */
+}
+
+.sign-up form button, .sign-in form button {
+  background-color: #000000; /* Primary button color */
+  color: white; /* Text color */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded button corners */
+  padding: 10px 20px; /* Button padding */
+  font-size: 1rem; /* Larger button text */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s ease; /* Smooth color transition */
+}
+
+.sign-up form button:hover, .sign-in form button:hover {
+  background-color: #4201f5; /* Darker blue on hover */
+}
+
+.color.active, .size.active {
+  border: 2px solid #000;
+  background-color: #ddd;
+}

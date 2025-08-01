@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stqckzz Resellz - store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Stqckzz Resellz</h1>
+    <p>This is what's in store, PRICE, SIZE, AND AVAILABILITY!😁</p>
+  </header>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/contact1.html">Contact</a>
+    <a href="/store.html">Shop</a>
+    <a href="/shoptutorial.html">Shop Tutorial</a>
+    <a href="/comingsoon.html">Coming Soon</a>
+    <a href="/signup.html">Signup</a>
+  </nav>
+
+  <!-- Cart Container -->
+  <div id="cart-container">
+    <h2>Your Cart</h2>
+    <div id="cart-items">
+      <!-- Cart items will be displayed here -->
+    </div>
+    <button id="clear-cart" onclick="clearCart()">Clear Cart</button>
+  </div>
+
+<main>
+  <h2>Our Products</h2>
+  <div class="product-grid">
+
+    <!-- Airpod Maxes -->
+    <div class="product-item" data-id="Airpod Maxes" data-price="350">
+      <img src="images/airpodmaxes.jpg" alt="Airpod Maxes">
+      <h3>Airpod Maxes</h3>
+      <p>$350</p>
+
+      <p>Select Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="Gray">Gray</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Silver">Silver</button>
+        <button class="color" data-color="White">White</button>
+        <button class="color" data-color="Red">Red</button>
+      </div>
+
+      <p>Choose N/A:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="APM">APM</button>
+      </div>
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <!--Airpod Pros Gen 2-->
+    <div class="product-item" data-id="Airpod Pros Gen 2" data-price="125">
+      <img src="images/Airpods.jpeg" alt="Airpod Pros Gen 2">
+      <h3>Airpod Pros Gen 2</h3>
+      <p>$125</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+
+      <p>Select N/A:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="White">N/A</button>
+        </div>
+
+      <p>Choose N/A:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="Pros, 2cnd Gen">2cnd Gen</button>
+        <button class="size" data-size="Pros, 3rd Gen">3rd Gen</button>
+        <button class="size" data-size="Pros, 4th Gen">4th Gen</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <!-- Denim Tears Hoodie -->
+    <div class="product-item" data-id="Denim Tears Hoodie" data-price="150">
+      <img src="images/Denim-Tears-Hoodie.jpg.avif" alt="Denim Tears Hoodie">
+      <h3>Denim Tears Hoodie</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+
+      <p>Choose Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Red">Red</button>
+        <button class="color" data-color="White">Green</button>
+        <button class="color" data-color="Gray">Gray</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="XS">XS</button>
+        <button class="size" data-size="S">S</button>
+        <button class="size" data-size="M">M</button>
+        <button class="size" data-size="L">L</button>
+        <button class="size" data-size="XL">XL</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <!-- Denim Tears Pants -->
+    <div class="product-item" data-id="Denim Pants" data-price="150">
+      <img src="images/denimpants.jpeg" alt="Denim Tears Pants">
+      <h3>Denim Tears Pants</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+      
+      <p>Choose Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Red">Red</button>
+        <button class="color" data-color="White">Green</button>
+        <button class="color" data-color="Gray">Gray</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="XS">XS</button>
+        <button class="size" data-size="S">S</button>
+        <button class="size" data-size="M">M</button>
+        <button class="size" data-size="L">L</button>
+        <button class="size" data-size="XL">XL</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <!-- Sp5der Hoodie -->
+    <div class="product-item" data-id="Sp5der Hoodie" data-price="150">
+      <img src="images/sp5der.jpg" alt="Sp5der Hoodie">
+      <h3>Sp5der Hoodie</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+
+      <p>Choose Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Gray">Gray</button>
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Green">Green</button>
+        <button class="color" data-color="Yellow">Yellow</button>
+        <button class="color" data-color="Red">Red</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="XS">XS</button>
+        <button class="size" data-size="S">S</button>
+        <button class="size" data-size="M">M</button>
+        <button class="size" data-size="L">L</button>
+        <button class="size" data-size="XL">XL</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <!-- Sp5der Pants -->
+    <div class="product-item" data-id="sp5derpants" data-price="150">
+      <img src="images/sp5derpants.jpeg" alt="Sp5der Pants">
+      <h3>Sp5der Pants</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+
+      <p>Choose Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Gray">Gray</button>
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Green">Green</button>
+        <button class="color" data-color="Yellow">Yellow</button>
+        <button class="color" data-color="Red">Red</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="XS">XS</button>
+        <button class="size" data-size="S">S</button>
+        <button class="size" data-size="M">M</button>
+        <button class="size" data-size="L">L</button>
+        <button class="size" data-size="XL">XL</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <!-- HellStar Hoodie -->
+    <div class="product-item" data-id="hellstarhoodie" data-price="150">
+      <img src="images/hellstarhoodie.jpeg" alt="HellStar Hoodie">
+      <h3>HellStar Hoodie</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+
+      <p>Choose Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Red">Red</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="White">White</button>
+        <button class="color" data-color="Green">Green</button>
+        <button class="color" data-color="Yellow">Yellow</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="Small">Small</button>
+        <button class="size" data-size="Medium">Medium</button>
+        <button class="size" data-size="Large">Large</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+
+    <div class="product-item" data-id="hellstar Shirt" data-price="150">
+      <img src="images/hellstar.jpeg" alt="HellStar Shirt">
+      <h3>HellStar Shirt</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+
+      <p>Choose Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Red">Red</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="White">White</button>
+        <button class="color" data-color="Green">Green</button>
+        <button class="color" data-color="Yellow">Yellow</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="Small">Small</button>
+        <button class="size" data-size="Medium">Medium</button>
+        <button class="size" data-size="Large">Large</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <div class="product-item" data-id="HellStar Shorts" data-price="150">
+      <img src="images/hellstarshorts.jpeg" alt="HellStar Shorts">
+      <h3>HellStar Shorts</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+
+      <p>Choose Color:</p>
+      <div class="color-buttons">
+        <button class="color" data-color="Blue">Blue</button>
+        <button class="color" data-color="Red">Red</button>
+        <button class="color" data-color="Black">Black</button>
+        <button class="color" data-color="Pink">Pink</button>
+        <button class="color" data-color="White">White</button>
+        <button class="color" data-color="Green">Green</button>
+        <button class="color" data-color="Yellow">Yellow</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="Small">Small</button>
+        <button class="size" data-size="Medium">Medium</button>
+        <button class="size" data-size="Large">Large</button>
+      </div>
+
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+
+    <!-- God Speed Shirt -->
+    <div class="product-item" data-id="godspeed-shirt" data-price="150">
+      <img src="images/godspeed.jpeg" alt="God Speed Shirt">
+        <h3>God Speed Shirt</h3>
+        <p>$150</p>
+        <p>Stock: 0</p>
+        <p>(All Types)</p>
+  
+        <p>Choose Color:</p>
+        <div class="color-buttons">
+          <button class="color" data-color="Blue">Blue</button>
+          <button class="color" data-color="Red">Red</button>
+          <button class="color" data-color="Black">Black</button>
+          <button class="color" data-color="Silver">Silver</button>
+          <button class="color" data-color="Green">Green</button>
+        </div>
+  
+        <p>Choose Size:</p>
+        <div class="size-buttons">
+          <button class="size" data-size="Small">Small</button>
+          <button class="size" data-size="Medium">Medium</button>
+          <button class="size" data-size="Large">Large</button>
+        </div>
+  
+        <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+      </div>
+<!-- God Speed Shirt -->
+<div class="product-item" data-id="godspeed-shirt" data-price="150">
+  <img src="images/godspeed.jpeg" alt="God Speed Shirt">
+    <h3>God Speed Shirt</h3>
+    <p>$150</p>
+    <p>Stock: 0</p>
+    <p>(All Types)</p>
+
+    <p>Choose Color:</p>
+    <div class="color-buttons">
+      <button class="color" data-color="Blue">Blue</button>
+      <button class="color" data-color="Red">Red</button>
+      <button class="color" data-color="Black">Black</button>
+      <button class="color" data-color="Silver">Silver</button>
+      <button class="color" data-color="Green">Green</button>
+    </div>
+
+    <p>Choose Size:</p>
+    <div class="size-buttons">
+      <button class="size" data-size="Small">Small</button>
+      <button class="size" data-size="Medium">Medium</button>
+      <button class="size" data-size="Large">Large</button>
+    </div>
+
+    <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+  </div>
+
+    <!-- Cologne -->
+    <div class="product-item" data-id="cologne" data-price="100">
+      
+          <div class="mySlides">
+            <img src="images/Ysl.jpg" alt="YSL Colognes">
+          </div>
+
+          <div class="mySlides">
+            <img src="images/baccarat.jpeg" alt="Baccarat Colognes">
+          </div>
+
+          <h3>Cologne</h3>
+      <p>$150</p>
+      <p>Stock: 0</p>
+      <p>(All Types)</p>
+      <div class="color-buttons">
+        <button class="color" data-color="YSL">YSL</button>
+        <button class="color" data-color="Baccarat">Baccarat</button>
+      </div>
+
+      <p>Choose Size:</p>
+      <div class="size-buttons">
+        <button class="size" data-size="N/A">N/A</button>
+      </div>
+      <button class="add-to-cart" style="margin-top: 10px;">Add to Cart</button>
+    </div>
+    <script>
+      // Store cart in localStorage
+      function saveCartItem(item) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push(item);
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+    
+      // Load cart on page load
+      function loadCart() {
+        const cartItemsContainer = document.getElementById("cart-items");
+        cartItemsContainer.innerHTML = "";
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+          const existingBtn = document.getElementById("buy-now");
+          if (existingBtn) existingBtn.remove();
+          return;
+        }
+    
+        cart.forEach((item, index) => {
+          const itemDiv = document.createElement("div");
+          itemDiv.className = "cart-item";
+          itemDiv.innerHTML = `
+            <p><strong>${item.name}</strong><br>Color: ${item.color}<br>Size: ${item.size}</p>
+            <button onclick="removeCartItem(${index})">Remove</button>
+          `;
+          cartItemsContainer.appendChild(itemDiv);
+        });
+    
+        // Add Buy Now button
+        if (!document.getElementById("buy-now")) {
+          const buyBtn = document.createElement("a");
+          buyBtn.href = "contact.html";
+          buyBtn.id = "buy-now";
+          buyBtn.textContent = "Buy Now";
+          buyBtn.style.display = "inline-block";
+          buyBtn.style.marginTop = "10px";
+          buyBtn.style.padding = "10px 20px";
+          buyBtn.style.background = "black";
+          buyBtn.style.color = "white";
+          buyBtn.style.textDecoration = "none";
+          document.getElementById("cart-container").appendChild(buyBtn);
+        }
+      }
+    
+      function removeCartItem(index) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+      }
+    
+      function clearCart() {
+        localStorage.removeItem("cart");
+        loadCart();
+      }
+    
+      // Product item logic
+      document.querySelectorAll('.product-item').forEach(product => {
+        let selectedColor = '';
+        let selectedSize = '';
+    
+        product.querySelectorAll('.color').forEach(button => {
+          button.addEventListener('click', () => {
+            product.querySelectorAll('.color').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            selectedColor = button.dataset.color;
+          });
+        });
+    
+        product.querySelectorAll('.size').forEach(button => {
+          button.addEventListener('click', () => {
+            product.querySelectorAll('.size').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            selectedSize = button.dataset.size;
+          });
+        });
+    
+        product.querySelector('.add-to-cart').addEventListener('click', () => {
+          if (!selectedColor || !selectedSize) {
+            alert('Please select a color and size.');
+            return;
+          }
+    
+          const item = {
+            name: product.dataset.id,
+            color: selectedColor,
+            size: selectedSize,
+            price: product.dataset.price // ✅ fixed: get price from dataset
+          };
+    
+          saveCartItem(item);
+          alert(`Added to cart:\nProduct: ${item.name}\nColor: ${item.color}\nSize: ${item.size}\nPrice: $${item.price}`); // ✅ fixed: show price
+          loadCart();
+        });
+      });
+    
+      // Load cart on page ready
+      window.addEventListener("DOMContentLoaded", loadCart);
+    </script>
+    
+        
+      
+    </body>
+</html>

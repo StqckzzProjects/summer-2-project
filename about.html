@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - Stqckzz Resellz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>About Stqckzz Resellz</h1>
+  </header>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/contact1.html">Contact</a>
+    <a href="/store.html">Shop</a>
+    <a href="/shoptutorial.html">Shop Tutorial</a>
+    <a href="/comingsoon.html">Coming Soon</a>
+    <a href="/signup.html">Signup</a>
+  </nav>
+
+  <div class="container">
+    <h2>Our Business Idea</h2>
+    <p>Hi! We are Stqckzz Resellz and we sell really cool stuff like AirPods Max, Spider hoodies, Denim Tears clothes, and fancy colognes like YSL and Baccarat! Everything we sell is 100% real, no fakes ever. We even have proof like receipts and pictures to show it’s real!</p>
+
+    <h2>The Problem We Solve</h2>
+    <p>Lots of other resellers sell fake stuff or charge way too much money. That’s not fair! We want people to get real stuff and not pay crazy prices.</p>
+
+    <h2>How We Fix It</h2>
+    <p>We get the real stuff for good prices and then sell it to you for way cheaper than other resellers. You can trust us because we show you proof and we are honest!</p>
+
+    <h2>Business Model</h2>
+    <p>We buy the stuff first, then sell it for a little more to make some money. But we still keep it cheaper than anybody else so people want to buy from us and tell their friends too!</p>
+
+    <h2>Our Customers</h2>
+    <p>Our customers are people who love looking cool but don’t wanna get ripped off. Like Jordan, who is 20 years old and loves new clothes, sneakers, music, and wants real stuff without paying too much.</p>
+
+    <h2>Why You Should Buy From Us</h2>
+    <p>You should buy from us because we are the real deal! We have real stuff, real proof, and we are way cheaper. Plus, we are really nice and we care about making you happy. Come shop with Stqckzz Resellz and you’ll be looking fresh and saving cash!</p>
+  </div>
+  <script>
+    // Check if user is logged in
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  
+    // Find your nav container where Signup/Profile links are shown
+    // Adjust selectors if needed based on your HTML structure
+    const nav = document.querySelector('nav');
+    const signupLink = nav ? nav.querySelector('a[href="signup.html"]') : null;
+  
+    if (currentUser) {
+      // User is logged in, replace Signup with Profile link
+      if (signupLink) {
+        signupLink.textContent = "Profile";
+        signupLink.href = "profile.html";
+      }
+    } else {
+      // Not logged in, make sure Signup shows correctly
+      if (signupLink) {
+        signupLink.textContent = "Signup";
+        signupLink.href = "/signup.html";
+      }
+    }
+  </script>
+  
+</body>
+</html>

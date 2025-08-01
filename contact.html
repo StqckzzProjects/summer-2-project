@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact STQCKZZ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .social-link {
+      color: #1da1f2;
+      text-decoration: none;
+      font-size: 20px;
+      margin: 10px;
+    }
+    .contact-info {
+      margin: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      gap: 30px;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: 1.5rem;
+      color: #000000;
+      font-family: 'Orbitron', sans-serif;
+      transition: all 0.3s;
+    }
+    nav a:hover {
+      color: #310ab2;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/contact1.html">Contact</a>
+    <a href="/store.html">Shop</a>
+    <a href="/shoptutorial.html">Shop Tutorial</a>
+    <a href="/comingsoon.html">Coming Soon</a>
+    <a href="/signup.html">Signup</a>
+  </nav>
+
+  <h1>Contact STQCKZZ</h1>
+
+  <div class="contact-info">
+    <p><strong>Email:</strong> <a href="mailto:khyonhotz@gmail.com" id="email">khyonhotz@gmail.com</a></p>
+    <p><strong>Phone:</strong> <a href="tel:+17088352450" id="phone">+1 (708) 835-2450</a></p>
+    <p><strong>Follow me:</strong></p>
+    <a href="https://www.tiktok.com/@mtm_kstqckzz5x" class="social-link" target="_blank" id="tiktok">TikTok</a>
+    <a href="https://www.instagram.com/stqckzz.resellzz" class="social-link" target="_blank" id="instagram">Instagram</a>
+  </div>
+
+  <button id="send-email">Send Order to Email</button>
+  <button id="send-text">Send Order via Text</button>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+
+    function generateMessage() {
+  if (!user) {
+    return "⚠️ No account is logged in. Please sign in first.";
+  }
+
+  let total = 0;
+  let receipt = `🧾 Hello STQCKZZ,\n\nI am ${user.username}, and I'd like to buy:\n\n`;
+
+  cart.forEach(item => {
+    receipt += `• ${item.name} - Size: ${item.size}, Color: ${item.color}, Price: $${item.price}\n`;
+    total += parseFloat(item.price);
+  });
+
+  receipt += `\n💵 Total: $${total.toFixed(2)}\n`;
+  receipt += `\n❓How can I buy this?\n\nThank you!`;
+
+  return receipt;
+}
+
+
+    document.getElementById('send-email').addEventListener('click', function () {
+      const message = generateMessage();
+      const emailLink = `mailto:khyonhotz@gmail.com?subject=Purchase Order&body=${encodeURIComponent(message)}`;
+      window.location.href = emailLink;
+    });
+
+    document.getElementById('send-text').addEventListener('click', function () {
+      const message = generateMessage();
+      const smsLink = `sms:+17088352450?body=${encodeURIComponent(message)}`;
+      window.location.href = smsLink;
+    });
+  </script>
+
+  <script>
+    // Check if user is logged in
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const nav = document.querySelector('nav');
+    const signupLink = nav ? nav.querySelector('a[href="signup.html"]') : null;
+
+    if (currentUser) {
+      if (signupLink) {
+        signupLink.textContent = "Profile";
+        signupLink.href = "profile.html";
+      }
+    } else {
+      if (signupLink) {
+        signupLink.textContent = "Signup";
+        signupLink.href = "signup.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

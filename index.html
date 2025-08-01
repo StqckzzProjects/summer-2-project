@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stqckzz Resellz - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Stqckzz Resellz</h1>
+    <p>Exclusive Drops. Better Deals.</p>
+  </header>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/contact1.html">Contact</a>
+    <a href="/store.html">Shop</a>
+    <a href="/shoptutorial.html">Shop Tutorial</a>
+    <a href="/comingsoon.html">Coming Soon</a>
+    <a href="/signup.html">Signup</a>
+  </nav>
+
+  <div class="container">
+    <h2>Welcome!</h2>
+    <p>At Stqckzz Resellz, we bring you luxury and streetwear essentials — for less.</p>
+
+    <div class="slideshow-container">
+      <div class="mySlides">
+        <img src="images/Ysl.jpg" alt="YSL Colognes">
+      </div>
+
+      <div class="mySlides">
+        <img src="images/watch.jpeg" alt="YSL Colognes">
+      </div>
+
+      <div class="mySlides">
+        <img src="images/vvs.jpg" alt="YSL Colognes">
+      </div>
+
+      <div class="mySlides">
+        <img src="images/versace.jpeg" alt="YSL Colognes">
+      </div>
+
+      <div class="mySlides">
+        <img src="images/valentino.jpeg" alt="Spider Hoodie">
+      </div>
+
+      <div class="mySlides">
+        <img src="images/sp5derpants.jpeg" alt="Denim Tears">
+      </div>
+
+      <div class="mySlides">
+        <img src="images/sp5der.jpg" alt="Airpodmaxes">
+      </div>
+      <div class="mySlides">
+        <img src="images/S25.jpg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/prada.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/iphone.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/ipad.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/hellstarshorts.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/Hellstarpants.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/hellstarhoodie.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/hellstar.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/godspeed.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/dior.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/denimpants.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/Denim-Tears-Hoodie.jpg.avif" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/badboy.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/baccarat.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/Airpods.jpeg" alt="YSL Colognes">
+      </div>
+      <div class="mySlides">
+        <img src="images/airpodmaxes.jpg" alt="YSL Colognes">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let slides = document.getElementsByClassName("mySlides");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      slides[slideIndex-1].style.display = "block";  
+      setTimeout(showSlides, 2500); // Change image every 2.5 seconds
+    }
+  </script>
+
+</body>
+</html>
